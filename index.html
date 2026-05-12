@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여자라서 떼인 돈, 알려드립니다!</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pur: #9d3bf2;
+  --pur2: #7a1fd4;
+  --pur3: #c98af7;
+  --pur4: #f0e4ff;
+  --pur5: #f8f2ff;
+  --blk: #1a0a2e;
+  --wht: #ffffff;
+  --blue: #185FA5;
+  --blue2: #2d7dd2;
+  --blue3: #E6F1FB;
+  --px: 'Noto Sans KR', sans-serif;
+  --kr: 'Noto Sans KR', sans-serif;
+  --red: #e74c3c;
+  --grn: #27ae60;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { background: var(--pur5); font-family: var(--kr); color: var(--blk); overflow-x: hidden; max-width: 100vw; }
+
+/* ══════════════════════════════
+   NAV
+══════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: var(--blk);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px; height: 62px;
+  border-bottom: 3px solid var(--pur);
+}
+.nav-logo { text-decoration: none; }
+.nav-logo-kr { font-family: var(--kr); font-size: 15px; font-weight: 900; color: #fff; line-height: 1.35; }
+.nav-logo-kr span { display: block; font-size: 11px; font-weight: 400; color: var(--pur3); }
+.nav-links { display: flex; gap: 10px; }
+.nav-links a {
+  font-family: var(--kr); font-size: 14px; font-weight: 700; color: #fff;
+  text-decoration: none; transition: all .2s; white-space: nowrap; line-height: 1.4;
+  background: rgba(157,59,242,.25);
+  border: 1.5px solid rgba(157,59,242,.5);
+  border-radius: 6px;
+  padding: 8px 16px;
+  display: inline-block;
+}
+.nav-links a:hover { background: var(--pur); border-color: var(--pur); color: #fff; transform: translateY(-1px); }
+.nav-cta {
+  font-family: var(--px); font-size: 10px; background: var(--pur); color: #fff;
+  border: none; padding: 10px 16px; cursor: pointer; border-radius: 4px;
+  text-decoration: none; line-height: 1; white-space: nowrap;
+}
+.nav-cta:hover { background: var(--pur2); }
+
+/* ══════════════════════════════
+   HOST BANNER
+══════════════════════════════ */
+.host-banner {
+  background: #0f061e;
+  border-bottom: 1px solid rgba(157,59,242,.25);
+  padding: 12px 28px 14px;
+  margin-top: 62px;
+}
+.host-main-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.host-org-main { font-family: var(--kr); font-size: 17px; font-weight: 900; color: var(--pur3); white-space: nowrap; }
+.host-x { font-family: var(--px); font-size: 14px; color: #fff; }
+.host-divider { height: 1px; background: rgba(157,59,242,.15); margin-bottom: 10px; }
+.host-sub-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.host-orgs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.host-org-tag {
+  font-family: var(--kr); font-size: 12px; font-weight: 700; color: #9d8ac0;
+  background: rgba(157,59,242,.08); border: 1px solid rgba(157,59,242,.18);
+  border-radius: 4px; padding: 3px 10px; white-space: nowrap;
+  transition: color .2s, background .2s;
+}
+.host-org-tag:hover { color: var(--pur3); background: rgba(157,59,242,.18); }
+
+/* ══════════════════════════════
+   TICKER
+══════════════════════════════ */
+.ticker { background: var(--pur); padding: 12px 0; overflow: hidden; white-space: nowrap; }
+.ticker-inner {
+  display: inline-block; animation: ticker 26s linear infinite;
+  font-family: var(--px); font-size: 14px; color: #fff; letter-spacing: .08em;
+}
+@keyframes ticker { from{transform:translateX(100vw)} to{transform:translateX(-100%)} }
+
+/* ══════════════════════════════
+   INTRO SCREENS  (fullscreen sliding pages)
+══════════════════════════════ */
+#intro-wrapper {
+  position: relative; width: 100%; overflow: hidden;
+}
+.intro-slide {
+  display: none;
+  min-height: 100vh;
+  align-items: center; justify-content: center;
+  padding: 60px 32px 80px;
+  flex-direction: column;
+}
+.intro-slide.active { display: flex; animation: slideIn .4s ease; }
+@keyframes slideIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── Slide 1: 여자라서 떼인 돈 ── */
+#slide-1 {
+  background: linear-gradient(160deg, #dce9ff 0%, #eee6ff 50%, #f8f2ff 100%);
+}
+.slide1-window {
+  background: #fff;
+  border: 2px solid #1a1a2e;
+  border-radius: 20px;
+  max-width: 680px; width: 100%;
+  box-shadow: 8px 8px 0 rgba(0,0,0,.12);
+  overflow: hidden;
+}
+.window-titlebar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1.5px solid #e0e0e0;
+  background: #f5f5f5;
+}
+.window-dots { display: flex; gap: 7px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.dot-r { background: #ff5f57; }
+.dot-y { background: #ffbd2e; }
+.dot-g { background: #28ca41; }
+.window-close { font-size: 18px; color: #999; line-height: 1; }
+.slide1-body { padding: 40px 44px 48px; text-align: center; }
+.slide1-title {
+  font-family: var(--kr); font-size: clamp(22px,4vw,36px); font-weight: 900;
+  color: var(--pur); line-height: 1.7; margin-bottom: 24px;
+}
+.slide1-subtitle {
+  font-family: var(--kr); font-size: clamp(18px,3vw,26px); font-weight: 700;
+  color: var(--blk); line-height: 1.5; margin-bottom: 12px;
+}
+.slide1-desc {
+  font-family: var(--kr); font-size: clamp(14px,2vw,18px);
+  color: #555; line-height: 1.8; margin-bottom: 36px;
+}
+.slide1-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--pur); color: #fff; border: 2px solid var(--pur);
+  border-radius: 50px; padding: 16px 36px;
+  font-family: var(--kr); font-size: 18px; font-weight: 700;
+  cursor: pointer; transition: all .2s;
+  box-shadow: 3px 3px 0 rgba(157,59,242,.3);
+}
+.slide1-btn:hover { background: var(--pur2); border-color: var(--pur2); color: #fff; transform: translate(-2px,-2px); box-shadow: 5px 5px 0 rgba(157,59,242,.35); }
+.slide1-btn .arrow { font-size: 22px; }
+
+/* ── Slide 2: 성별임금격차 ── */
+#slide-2 {
+  background: #fff;
+}
+.slide2-window {
+  background: #fff;
+  border: 2px solid #1a1a2e;
+  border-radius: 20px;
+  max-width: 720px; width: 100%;
+  box-shadow: 8px 8px 0 rgba(0,0,0,.12);
+  overflow: hidden;
+}
+.slide2-body { padding: 40px 48px 48px; }
+.slide2-title {
+  font-family: var(--kr); font-size: clamp(28px,5vw,52px); font-weight: 900;
+  color: var(--blk); margin-bottom: 28px; text-align: center;
+}
+.slide2-content { display: flex; align-items: flex-start; gap: 36px; flex-wrap: wrap; justify-content: center; }
+.chart-area { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.bars { display: flex; align-items: flex-end; gap: 14px; height: 200px; }
+.bar-male {
+  width: 80px; height: 200px;
+  background: #d0d0d0; border-radius: 8px 8px 0 0;
+  display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; font-family: var(--kr); font-size: 20px; font-weight: 900; color: #888;
+}
+.bar-female {
+  width: 80px; height: 142px;
+  background: var(--blue2); border-radius: 8px 8px 0 0;
+  display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; font-family: var(--kr); font-size: 20px; font-weight: 900; color: #fff;
+  position: relative;
+}
+.bar-labels { display: flex; gap: 14px; }
+.bar-label { width: 80px; text-align: center; font-family: var(--kr); font-size: 16px; font-weight: 700; color: #555; }
+.red-banner {
+  background: var(--red); color: #fff;
+  font-family: var(--kr); font-size: 16px; font-weight: 900;
+  padding: 9px 18px; border-radius: 8px;
+  text-align: center; margin-bottom: 10px; letter-spacing: .02em;
+  white-space: nowrap;
+}
+.chart-wrap { position: relative; }
+.slide2-text { max-width: 320px; }
+.slide2-text-main {
+  font-family: var(--kr); font-size: clamp(15px,2.2vw,20px);
+  color: #333; line-height: 1.8; margin-bottom: 16px;
+}
+.slide2-text-main strong { font-weight: 900; color: var(--blk); font-size: 1.1em; }
+.slide2-enter-btn {
+  display: inline-block;
+  background: var(--pur); color: #fff;
+  border: none; border-radius: 10px;
+  padding: 22px 36px;
+  font-family: var(--kr); font-size: 20px; font-weight: 900; cursor: pointer;
+  transition: background .2s, transform .1s;
+  line-height: 1.5; letter-spacing: .02em;
+  width: 100%; text-align: center; margin-top: 12px;
+  box-shadow: 0 4px 16px rgba(157,59,242,.3);
+}
+.slide2-enter-btn:hover { background: var(--pur2); transform: translateY(-2px); }
+
+/* ══════════════════════════════
+   MAIN SITE (hidden until entered)
+══════════════════════════════ */
+#main-site { display: none; }
+#main-site.show { display: block; }
+
+/* CALCULATOR */
+.calc-section-wrap { padding: 64px 16px 0; background: var(--pur5); }
+.calc-heading-wrap { max-width: 1100px; margin: 0 auto 36px; width: 100%; overflow: hidden; }
+.section-tag { font-family: var(--px); font-size: 10px; color: var(--pur); display: inline-block; border: 1px solid var(--pur); padding: 6px 14px; border-radius: 20px; margin-bottom: 12px; letter-spacing: .08em; }
+.section-title { font-family: var(--kr); font-size: clamp(24px,3vw,34px); font-weight: 900; color: var(--blk); line-height: 1.3; word-break: keep-all; overflow-wrap: break-word; }
+.section-desc { font-size: 17px; color: #6a5a8a; margin-top: 10px; line-height: 1.7; word-break: keep-all; }
+
+.calc-card { background:#fff; border-radius:24px; max-width:980px; margin:0 auto; box-shadow: 0 4px 48px rgba(157,59,242,.12); overflow:hidden; width: 100%; }
+.divider-pixel { height: 4px; background: repeating-linear-gradient(90deg, var(--pur) 0, var(--pur) 8px, transparent 8px, transparent 14px); }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+@media(max-width:680px){ .calc-grid { grid-template-columns: 1fr; } }
+.input-panel { padding: 40px; min-width: 0; }
+.result-panel { padding: 40px 40px 40px 0; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--pur4); min-width: 0; }
+@media(max-width:680px){ .result-panel { padding: 24px; border-left: none; border-top: 1px solid var(--pur4); } }
+
+.panel-label { font-family: var(--kr); font-size: 16px; font-weight: 900; color: var(--pur); margin-bottom: 22px; line-height: 1.6; word-break: keep-all; }
+.field { margin-bottom: 22px; }
+.field label { display: block; font-family: var(--kr); font-size: 18px; font-weight: 900; color: var(--blk); margin-bottom: 10px; line-height: 1.6; word-break: keep-all; }
+.field-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.field input {
+  flex: 1; min-width: 0; height: 58px; border: 2px solid #e0d0f5; border-radius: 8px;
+  padding: 0 16px; font-size: 22px; font-family: var(--kr); font-weight: 700;
+  color: var(--blk); background: var(--pur5); outline: none; transition: border-color .2s, box-shadow .2s;
+  -webkit-appearance: none; appearance: none;
+}
+.field input:focus { border-color: var(--pur); box-shadow: 0 0 0 3px rgba(157,59,242,.12); }
+.unit { font-family: var(--px); font-size: 14px; color: var(--pur); white-space: nowrap; flex-shrink: 0; }
+.hint { font-family: var(--kr); font-size: 15px; color: #a090c0; margin-top: 7px; word-break: keep-all; }
+.err { font-family: var(--px); font-size: 11px; color: var(--red); display: none; margin-top: 7px; line-height: 1.8; word-break: break-all; }
+
+.formula-box { background: var(--pur5); border: 1px solid var(--pur4); border-radius: 10px; padding: 16px 18px; margin-bottom: 22px; overflow: hidden; }
+.formula-title { font-family: var(--px); font-size: 13px; color: var(--pur2); margin-bottom: 12px; line-height: 1.8; word-break: break-all; }
+.formula-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--pur4); gap: 8px; }
+.formula-row:last-child { border-bottom: none; }
+.formula-lbl { font-family: var(--kr); font-size: 17px; color: #7a5fa0; flex-shrink: 0; }
+.formula-val { font-family: var(--px); font-size: 11px; color: var(--pur2); line-height: 1.8; text-align: right; word-break: break-all; min-width: 0; }
+
+.calc-btn {
+  width: 100%; height: 64px; background: var(--pur); color: #fff; border: none;
+  border-radius: 8px; font-family: var(--px); font-size: 15px; cursor: pointer;
+  transition: background .2s, transform .1s; letter-spacing: .05em; line-height: 1.8;
+}
+.calc-btn:hover { background: var(--pur2); transform: translateY(-1px); }
+.calc-btn:active { transform: scale(.98); }
+.calc-btn:disabled { background: #c9b8e8; cursor: not-allowed; transform: none; }
+
+.result-empty { display: flex; align-items: center; justify-content: center; height: 100%; text-align: center; color: #b0a0cc; padding: 40px; }
+.result-empty p { font-family: var(--px); font-size: 13px; line-height: 2.8; }
+.rboxes { display: none; }
+.rboxes.show { display: block; animation: fu .3s ease; }
+@keyframes fu { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.rbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.rbox { background: var(--pur5); border: 1px solid var(--pur4); border-radius: 10px; padding: 14px; }
+.rbox.big { grid-column: 1/-1; background: var(--pur); border-color: var(--pur); }
+.rbox-lbl { font-family: var(--px); font-size: 10px; color: var(--pur); margin-bottom: 8px; line-height: 1.8; }
+.rbox.big .rbox-lbl { color: #d4b0ff; }
+.rbox-val { font-family: var(--px); font-size: 14px; color: var(--blk); line-height: 1.5; }
+.rbox.big .rbox-val { font-size: 22px; color: #fff; }
+.rbox-sub { font-size: 13px; color: #a080c0; margin-top: 4px; }
+.rbox.big .rbox-sub { color: #d4b0ff; }
+
+.submit-area { display: none; }
+.submit-area.show { display: block; }
+.submit-note { font-size: 15px; color: #7a5fa0; line-height: 1.7; padding: 10px 14px; background: var(--pur5); border-left: 3px solid var(--pur); border-radius: 0 6px 6px 0; margin-bottom: 12px; }
+.success-banner { display: none; background: #e8fce8; border: 1px solid #81c784; border-radius: 8px; padding: 13px 16px; font-family: var(--px); font-size: 11px; color: #2e7d32; margin-top: 8px; line-height: 2; }
+.success-banner.show { display: block; }
+.action-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.action-btn-dash { width: 100%; height: 68px; background: var(--blk); color: var(--pur3); border: 2px solid var(--blk); border-radius: 8px; font-family: var(--kr); font-size: 20px; font-weight: 900; cursor: pointer; transition: background .2s; line-height: 1.5; }
+.action-btn-dash:hover { background: #2a1a4e; }
+.action-btn-board { width: 100%; height: 68px; background: transparent; color: var(--pur2); border: 2px solid var(--pur); border-radius: 8px; font-family: var(--kr); font-size: 20px; font-weight: 900; cursor: pointer; transition: background .2s; line-height: 1.5; }
+.action-btn-board:hover { background: var(--pur5); }
+.ghost-btn { width: 100%; height: 68px; background: transparent; border: 2px solid var(--pur); color: var(--pur); border-radius: 8px; font-family: var(--kr); font-size: 20px; font-weight: 400; cursor: pointer; margin-top: 10px; transition: background .2s; line-height: 1.5; }
+.ghost-btn:hover { background: var(--pur5); }
+
+/* DASHBOARD */
+#dashboard { background: var(--blk); }
+.section { padding: 72px 32px; max-width: 1100px; margin: 0 auto; }
+.dash-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 32px; }
+@media(max-width:640px){ .dash-grid { grid-template-columns: 1fr; } }
+.stat-card { background: rgba(157,59,242,.1); border: 1px solid rgba(157,59,242,.25); border-radius: 12px; padding: 22px; text-align: center; }
+.stat-num { font-family: var(--px); font-size: 20px; color: var(--pur3); margin-bottom: 10px; line-height: 1.5; }
+.stat-lbl { font-size: 15px; color: #9d8ac0; }
+.chart-section { margin-bottom: 32px; }
+.chart-title { font-family: var(--px); font-size: 11px; color: var(--pur3); margin-bottom: 16px; line-height: 1.8; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+.bar-lbl { font-family: var(--px); font-size: 9px; color: #7a5fa0; width: 90px; text-align: right; flex-shrink: 0; line-height: 1.6; }
+.bar-track { flex: 1; height: 28px; background: rgba(157,59,242,.1); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--pur); border-radius: 4px; transition: width .5s ease; }
+.bar-cnt { font-family: var(--px); font-size: 10px; color: var(--pur3); width: 28px; flex-shrink: 0; }
+.recent-title { font-family: var(--px); font-size: 11px; color: var(--pur3); margin-bottom: 14px; line-height: 1.8; }
+.entries { max-height: 220px; overflow-y: auto; }
+.entry { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid rgba(157,59,242,.15); }
+.entry:last-child { border-bottom: none; }
+.entry-val { font-family: var(--px); font-size: 10px; color: var(--pur3); line-height: 1.8; }
+.entry-time { font-family: var(--px); font-size: 9px; color: #5a4a7a; }
+.dash-loading { font-family: var(--px); font-size: 12px; color: #5a4a7a; padding: 2rem; text-align: center; line-height: 2.5; }
+.dash-empty { font-family: var(--px); font-size: 12px; color: #5a4a7a; padding: 3rem; text-align: center; line-height: 2.8; }
+.refresh-btn { font-family: var(--px); font-size: 10px; color: var(--pur3); background: transparent; border: 1px solid rgba(157,59,242,.3); padding: 9px 18px; border-radius: 4px; cursor: pointer; transition: background .2s; }
+.refresh-btn:hover { background: rgba(157,59,242,.1); }
+.dash-header-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; }
+
+/* BOARD */
+#board { background: #fff; overflow-x: hidden; }
+.postit-form { background: var(--pur5); border: 2px solid var(--pur4); border-radius: 16px; padding: 30px; margin-bottom: 48px; max-width: 700px; width: 100%; overflow: hidden; }
+.postit-form-title { font-family: var(--px); font-size: 12px; color: var(--pur2); margin-bottom: 20px; line-height: 2.2; word-break: break-all; }
+.nick-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; min-width: 0; }
+.nick-label { font-family: var(--px); font-size: 11px; color: var(--pur2); white-space: nowrap; flex-shrink: 0; }
+.nick-input { flex: 1; min-width: 0; height: 48px; border: 2px solid var(--pur4); border-radius: 8px; padding: 0 16px; font-family: var(--kr); font-size: 17px; font-weight: 700; color: var(--blk); background: #fff; outline: none; transition: border-color .2s; -webkit-appearance: none; appearance: none; }
+.nick-input:focus { border-color: var(--pur); box-shadow: 0 0 0 3px rgba(157,59,242,.1); }
+textarea#voice { width: 100%; height: 115px; border: 2px solid var(--pur4); border-radius: 8px; padding: 14px; font-family: var(--kr); font-size: 17px; color: var(--blk); background: #fff; outline: none; resize: vertical; transition: border-color .2s; line-height: 1.6; -webkit-appearance: none; appearance: none; box-sizing: border-box; }
+textarea#voice:focus { border-color: var(--pur); box-shadow: 0 0 0 3px rgba(157,59,242,.1); }
+.form-footer { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; min-width: 0; }
+.char-count { font-family: var(--px); font-size: 10px; color: #a090c0; flex: 1; min-width: 0; word-break: break-all; }
+.post-btn { font-family: var(--px); font-size: 12px; background: var(--pur); color: #fff; border: none; padding: 14px 26px; border-radius: 6px; cursor: pointer; transition: all .2s; line-height: 1.8; flex-shrink: 0; white-space: nowrap; }
+.post-btn:hover { background: var(--pur2); }
+.post-btn:disabled { background: #c9b8e8; cursor: not-allowed; }
+.post-err { font-family: var(--px); font-size: 10px; color: var(--red); display: none; margin-top: 10px; line-height: 1.8; word-break: break-all; }
+.post-ok { font-family: var(--px); font-size: 10px; color: var(--grn); display: none; margin-top: 10px; line-height: 1.8; word-break: break-all; }
+.postit-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(180px,1fr)); gap: 20px; width: 100%; }
+.postit { background: #fff9a0; border-radius: 2px; padding: 20px 16px 34px; min-height: 160px; box-shadow: 3px 3px 8px rgba(0,0,0,.12); position: relative; font-family: var(--kr); font-size: 15px; line-height: 1.65; color: #333; transition: transform .2s, box-shadow .2s; word-break: break-word; overflow: hidden; }
+.postit:hover { transform: rotate(0deg) scale(1.03) translateY(-3px); box-shadow: 5px 6px 16px rgba(0,0,0,.16); }
+.postit:nth-child(3n)   { background: #ffd6d6; transform: rotate(-1.2deg); }
+.postit:nth-child(3n):hover { transform: rotate(0deg) scale(1.03) translateY(-3px); }
+.postit:nth-child(3n+2) { background: #d6f0ff; transform: rotate(1deg); }
+.postit:nth-child(3n+2):hover { transform: rotate(0deg) scale(1.03) translateY(-3px); }
+.postit:nth-child(5n) { background: #d6ffd9; transform: rotate(-0.5deg); }
+.postit:nth-child(7n) { background: #f0d6ff; transform: rotate(1.5deg); }
+.postit::before { content:''; display:block; width:42px; height:13px; background:rgba(0,0,0,.12); margin:-20px auto 14px; border-radius:1px; }
+.postit-nick { display:block; font-weight:900; font-size:12px; color:#555; margin-bottom:6px; word-break:break-word; }
+.postit-text { display:block; word-break:break-word; }
+.postit-time { position:absolute; bottom:9px; right:12px; font-size:11px; color:rgba(0,0,0,.3); }
+.postit-empty { grid-column:1/-1; text-align:center; padding:4rem; font-family:var(--px); font-size:12px; color:#b0a0cc; line-height:2.8; word-break:break-all; }
+.postit-loading { grid-column:1/-1; text-align:center; padding:2rem; font-family:var(--px); font-size:12px; color:#b0a0cc; line-height:2.5; }
+.board-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px; min-width:0; }
+.board-count { font-family:var(--px); font-size:12px; color:var(--pur); word-break:break-all; }
+
+/* FOOTER */
+footer { background: var(--blk); border-top: 3px solid var(--pur); padding: 48px 32px 36px; text-align: center; }
+.footer-orgs-row { display: flex; justify-content: center; gap: 0; flex-wrap: wrap; margin-bottom: 28px; }
+.footer-org-block {
+  flex: 1; min-width: 260px; max-width: 420px;
+  padding: 24px 28px;
+  border: 1px solid rgba(157,59,242,.2);
+  border-radius: 12px; margin: 6px;
+}
+.footer-org-name { font-family: var(--kr); font-weight: 900; font-size: 17px; color: var(--pur3); margin-bottom: 10px; }
+.footer-org-units { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; justify-content: center; }
+.fu-tag { font-family: var(--kr); font-size: 12px; color: #7a5fa0; background: rgba(157,59,242,.08); border: 1px solid rgba(157,59,242,.15); border-radius: 4px; padding: 3px 8px; white-space: nowrap; line-height: 1.6; }
+.footer-org-contact { font-family: var(--kr); font-size: 13px; color: #5a4a7a; line-height: 2; }
+.footer-org-contact a { color: var(--pur3); text-decoration: none; }
+.footer-sns-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; justify-content: center; }
+.footer-sns-row a {
+  font-family: var(--kr); font-size: 12px; font-weight: 700;
+  color: #c9b8e0; text-decoration: none;
+  background: rgba(157,59,242,.15); border: 1px solid rgba(157,59,242,.25);
+  border-radius: 20px; padding: 5px 14px;
+  transition: all .2s; white-space: nowrap;
+}
+.footer-sns-row a:hover { background: var(--pur); color: #fff; border-color: var(--pur); }
+.footer-hotline { display: block; font-family: var(--kr); font-size: 15px; font-weight: 900; color: #fff; background: var(--pur); padding: 13px 20px; border-radius: 8px; margin-bottom: 18px; text-decoration: none; line-height: 1.5; text-align: center; transition: background .2s; }
+.footer-hotline:hover { background: var(--pur2); }
+.footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+.footer-links a { font-family: var(--kr); font-size: 13px; font-weight: 700; color: #7a5fa0; text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: var(--pur3); }
+.footer-copy { font-family: var(--kr); font-size: 12px; color: #3a2a5a; line-height: 1.8; }
+.hotline { display: inline-block; font-family: var(--px); font-size: 13px; color: #fff; background: var(--pur); padding: 14px 28px; border-radius: 6px; margin-bottom: 24px; text-decoration: none; line-height: 1.8; }
+
+/* Board section heading wrapper */
+.board-heading { margin-bottom: 40px; }
+
+/* 관리자 버튼 */
+.postit-admin-btns { position:absolute; top:8px; right:8px; display:flex; gap:4px; z-index:10; }
+.postit-edit-btn, .postit-del-btn { border:none; border-radius:4px; padding:3px 6px; font-size:13px; cursor:pointer; line-height:1; }
+.postit-edit-btn { background:rgba(157,59,242,.15); }
+.postit-edit-btn:hover { background:rgba(157,59,242,.35); }
+.postit-del-btn { background:rgba(231,76,60,.15); }
+.postit-del-btn:hover { background:rgba(231,76,60,.35); }
+.atab { font-family:var(--kr); font-size:13px; font-weight:700; padding:7px 16px; border-radius:6px; border:1.5px solid var(--pur); background:transparent; color:var(--pur); cursor:pointer; transition:all .2s; }
+.atab-active { background:var(--pur); color:#fff; }
+.atab:hover:not(.atab-active) { background:var(--pur4); }
+.admin-table { width:100%; border-collapse:collapse; font-family:var(--kr); font-size:13px; margin-top:8px; }
+.admin-table th { background:var(--pur); color:#fff; padding:10px 12px; text-align:left; font-weight:700; }
+.admin-table td { padding:9px 12px; border-bottom:1px solid var(--pur4); vertical-align:top; word-break:break-word; }
+.admin-table tr:hover td { background:var(--pur5); }
+.admin-del-row { background:rgba(231,76,60,.12); border:none; border-radius:4px; padding:4px 10px; font-size:12px; color:#c0392b; cursor:pointer; font-family:var(--kr); font-weight:700; }
+.admin-del-row:hover { background:rgba(231,76,60,.25); }
+.admin-export-btn { font-family:var(--kr); font-size:13px; font-weight:700; background:var(--blk); color:var(--pur3); border:none; border-radius:6px; padding:8px 18px; cursor:pointer; margin-top:12px; }
+.admin-export-btn:hover { background:#2a1a4e; }
+
+
+/* 관리자/새로고침 버튼 크기 통일 */
+.board-tool-btn {
+  min-width: 92px; height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--kr); font-size: 13px; font-weight: 700;
+  border-radius: 6px; padding: 0 14px; cursor: pointer;
+  line-height: 1; white-space: nowrap;
+}
+.board-tool-btn.login { background: none; border: 1px solid rgba(157,59,242,.3); color: #9d8ac0; }
+.board-tool-btn.refresh { background: transparent; border: 1px solid rgba(157,59,242,.3); color: var(--pur2); }
+.board-tool-btn:hover { background: var(--pur4); }
+
+/* ══════════════════════════════
+   MOBILE RESPONSIVE
+══════════════════════════════ */
+
+/* 햄버거 메뉴 버튼 */
+.nav-hamburger {
+  display: none;
+  flex-direction: column; gap: 5px; cursor: pointer;
+  background: none; border: none; padding: 8px; z-index: 300;
+}
+.nav-hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: #fff; border-radius: 2px; transition: all .3s;
+}
+.nav-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+/* 모바일 드로어 */
+.nav-drawer {
+  display: none;
+  position: fixed; top: 62px; left: 0; right: 0; z-index: 190;
+  background: var(--blk);
+  border-bottom: 3px solid var(--pur);
+  padding: 16px 20px;
+  flex-direction: column; gap: 10px;
+}
+.nav-drawer.open { display: flex; animation: slideIn .25s ease; }
+.nav-drawer a {
+  font-family: var(--kr); font-size: 16px; font-weight: 700; color: #fff;
+  text-decoration: none;
+  background: rgba(157,59,242,.2);
+  border: 1.5px solid rgba(157,59,242,.4);
+  border-radius: 8px; padding: 14px 18px;
+  display: block; text-align: center;
+  transition: background .2s;
+}
+.nav-drawer a:active { background: var(--pur); }
+
+@media (max-width: 768px) {
+  /* NAV */
+  nav { padding: 0 16px; height: 56px; }
+  .nav-logo-kr { font-size: 13px; }
+  .nav-logo-kr span { font-size: 10px; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .host-banner { margin-top: 56px; padding: 10px 16px 12px; }
+
+  /* TICKER */
+  .ticker { padding: 9px 0; }
+  .ticker-inner { font-size: 11px; }
+
+  /* INTRO SLIDES */
+  .intro-slide { padding: 16px 12px 24px; min-height: calc(100vh - 56px); }
+  .slide1-window { border-radius: 14px; }
+  .slide1-body { padding: 24px 20px 32px; }
+  .slide1-title { font-size: clamp(18px,5vw,26px); line-height: 1.6; margin-bottom: 16px; }
+  .slide1-subtitle { font-size: clamp(15px,4vw,20px); margin-bottom: 10px; }
+  .slide1-desc { font-size: clamp(13px,3.5vw,16px); margin-bottom: 28px; }
+  .slide1-btn { font-size: 16px; padding: 14px 28px; }
+
+  .slide2-window { border-radius: 14px; }
+  .slide2-body { padding: 24px 20px 32px; }
+  .slide2-title { font-size: clamp(22px,6vw,36px); margin-bottom: 20px; }
+  .slide2-content { flex-direction: column; align-items: center; gap: 24px; }
+  .slide2-text { max-width: 100%; width: 100%; }
+  .slide2-text-main { font-size: 15px; }
+  .slide2-enter-btn { font-size: 17px; padding: 18px 24px; }
+  .red-banner { font-size: 14px; padding: 8px 14px; white-space: normal; text-align: center; }
+  .bars { height: 160px; }
+  .bar-male { width: 64px; height: 160px; font-size: 16px; }
+  .bar-female { width: 64px; height: 114px; font-size: 16px; }
+  .bar-label { width: 64px; font-size: 14px; }
+
+  /* CALCULATOR SECTION */
+  .calc-section-wrap { padding: 36px 10px 0; }
+  .calc-heading-wrap { margin-bottom: 20px; padding: 0 2px; }
+  .section-title { font-size: clamp(17px,4.2vw,24px); word-break: keep-all; overflow-wrap: break-word; line-height: 1.5; }
+  .section-desc { font-size: 14px; word-break: keep-all; }
+  .calc-card { border-radius: 14px; margin: 0; width: 100%; }
+  .calc-grid { grid-template-columns: 1fr; width: 100%; }
+  .input-panel { padding: 20px 16px; min-width: 0; }
+  .result-panel { padding: 20px 16px; border-left: none; border-top: 1px solid var(--pur4); min-width: 0; }
+  .panel-label { font-size: 13px; margin-bottom: 14px; word-break: keep-all; }
+  .field { margin-bottom: 18px; }
+  .field label { font-size: 15px; word-break: keep-all; }
+  .field-row { gap: 8px; min-width: 0; }
+  .field input { height: 50px; font-size: 19px; min-width: 0; padding: 0 12px; }
+  .unit { font-size: 11px; }
+  .hint { font-size: 12px; }
+  .formula-box { padding: 12px 14px; margin-bottom: 18px; overflow: hidden; }
+  .formula-title { font-size: 9px; word-break: break-all; }
+  .formula-row { gap: 6px; }
+  .formula-lbl { font-size: 13px; }
+  .formula-val { font-size: 8px; word-break: break-all; min-width: 0; }
+  .calc-btn { height: 54px; font-size: 11px; word-break: keep-all; }
+  .result-empty { padding: 28px 16px; }
+  .result-empty p { font-size: 10px; line-height: 2.4; }
+  .rbox { padding: 11px; }
+  .rbox-lbl { font-size: 7px; }
+  .rbox-val { font-size: 11px; }
+  .rbox.big .rbox-val { font-size: 16px; }
+  .rbox-sub { font-size: 11px; }
+  .action-btn-dash, .action-btn-board, .ghost-btn { height: 54px; font-size: 15px; }
+  .submit-note { font-size: 13px; word-break: keep-all; }
+  .success-banner { font-size: 9px; }
+
+  /* DASHBOARD */
+  .section { padding: 48px 16px; }
+  .dash-header-row { flex-direction: column; gap: 10px; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .stat-num { font-size: 16px; }
+  .stat-lbl { font-size: 13px; }
+  .bar-lbl { font-size: 8px; width: 70px; }
+  .bar-track { height: 22px; }
+  .bar-cnt { font-size: 9px; }
+  .chart-title { font-size: 10px; }
+  .recent-title { font-size: 10px; }
+  .entry-val { font-size: 9px; }
+  .entry-time { font-size: 8px; }
+
+  /* BOARD */
+  .board-heading { margin-bottom: 28px; }
+  #board .section { padding: 40px 10px; overflow-x: hidden; }
+  .postit-form { padding: 16px 14px; margin-bottom: 28px; max-width: 100%; border-radius: 12px; }
+  .postit-form-title { font-size: 9px; line-height: 2; word-break: break-all; margin-bottom: 14px; }
+  .nick-row { gap: 8px; min-width: 0; }
+  .nick-label { font-size: 9px; }
+  .nick-input { height: 42px; font-size: 14px; min-width: 0; padding: 0 10px; }
+  textarea#voice { font-size: 14px; height: 90px; padding: 10px; }
+  .form-footer { gap: 8px; margin-top: 10px; }
+  .post-btn { font-size: 10px; padding: 11px 14px; }
+  .char-count { font-size: 8px; }
+  .board-heading .section-title { font-size: clamp(17px,4.2vw,24px); word-break: keep-all; }
+  .postit-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; width: 100%; }
+  .postit { font-size: 12px; padding: 14px 10px 26px; min-height: 110px; }
+  .postit-nick { font-size: 10px; }
+  .postit-time { font-size: 9px; }
+  .board-meta { gap: 8px; }
+  .board-count { font-size: 10px; word-break: break-all; }
+  .postit-empty { font-size: 9px; padding: 2rem 1rem; word-break: break-all; }
+
+  /* FOOTER */
+  footer { padding: 32px 16px 28px; }
+  .footer-orgs-row { flex-direction: column; }
+  .footer-org-block { min-width: unset; max-width: 100%; padding: 18px 16px; margin: 4px 0; }
+  .footer-org-name { font-size: 15px; }
+  .footer-org-units { font-size: 11px; }
+  .footer-org-contact { font-size: 12px; }
+  .footer-hotline { font-size: 13px; padding: 12px 16px; }
+  .footer-sns-row { gap: 6px; }
+  .footer-sns-row a { font-size: 11px; padding: 4px 10px; }
+  .footer-copy { font-size: 11px; }
+}
+
+@media (max-width: 400px) {
+  .slide1-btn { font-size: 14px; padding: 13px 22px; }
+  .slide2-enter-btn { font-size: 15px; }
+  .calc-btn { font-size: 11px; }
+  .action-btn-dash, .action-btn-board, .ghost-btn { font-size: 14px; height: 52px; }
+  .nav-logo-kr { font-size: 11px; }
+}
+/* 관리자 로그인 모달 */
+.admin-login-modal {
+  display:none; position:fixed; inset:0; z-index:9999;
+  background:rgba(26,10,46,.68);
+  align-items:center; justify-content:center; padding:20px;
+}
+.admin-login-modal.show { display:flex; }
+.admin-login-box {
+  width:min(420px, 100%); background:#fff; border:2px solid var(--pur);
+  border-radius:16px; box-shadow:8px 8px 0 rgba(0,0,0,.18); padding:28px;
+}
+.admin-login-title { font-family:var(--kr); font-size:20px; font-weight:900; color:var(--pur2); margin-bottom:10px; }
+.admin-login-desc { font-family:var(--kr); font-size:14px; color:#7a5fa0; line-height:1.7; margin-bottom:16px; }
+.admin-login-input {
+  width:100%; height:52px; border:2px solid var(--pur4); border-radius:8px;
+  padding:0 14px; font-family:var(--kr); font-size:16px; font-weight:700;
+  outline:none; background:var(--pur5); color:var(--blk);
+}
+.admin-login-input:focus { border-color:var(--pur); box-shadow:0 0 0 3px rgba(157,59,242,.12); }
+.admin-login-error { display:none; font-family:var(--kr); font-size:13px; color:var(--red); margin-top:10px; }
+.admin-login-actions { display:flex; gap:10px; margin-top:18px; }
+.admin-login-actions button {
+  flex:1; height:46px; border-radius:8px; font-family:var(--kr); font-size:15px; font-weight:900; cursor:pointer;
+}
+.admin-login-cancel { background:#fff; color:var(--pur); border:2px solid var(--pur); }
+.admin-login-submit { background:var(--pur); color:#fff; border:2px solid var(--pur); }
+.admin-login-submit:hover { background:var(--pur2); border-color:var(--pur2); }
+
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a class="nav-logo" href="#" onclick="goToMain()">
+    <div class="nav-logo-kr">
+      한국여성노동자회 × 전국여성노동조합
+      <span>여자라서 떼인 돈, 알려드립니다!</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#" onclick="goToSection('calculator'); return false;">떼인 임금 계산하기</a>
+    <a href="#" onclick="goToSection('dashboard'); return false;">우리의 빼앗긴 임금</a>
+    <a href="#" onclick="goToSection('board'); return false;">떼인 돈 내놔라!</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="메뉴 열기">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- 모바일 드로어 -->
+<div class="nav-drawer" id="nav-drawer">
+  <a href="#" onclick="goToSection('calculator'); closeMenu(); return false;">떼인 임금 계산하기</a>
+  <a href="#" onclick="goToSection('dashboard'); closeMenu(); return false;">우리의 빼앗긴 임금</a>
+  <a href="#" onclick="goToSection('board'); closeMenu(); return false;">떼인 돈 내놔라!</a>
+</div>
+
+<!-- ══ HOST BANNER ══ -->
+<div class="host-banner">
+  <div class="host-main-row">
+    <span class="host-org-main">한국여성노동자회</span>
+    <span class="host-x">×</span>
+    <span class="host-org-main">전국여성노동조합</span>
+  </div>
+</div>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker">
+  <span class="ticker-inner">⚡ 여자라서 떼인 돈, 알려드립니다! &nbsp;&nbsp;★&nbsp;&nbsp; 여성노동자회 평등의전화 1670-1611 &nbsp;&nbsp;★&nbsp;&nbsp; 전국여성노동조합 여성노동상담 1644-1884 &nbsp;&nbsp;★&nbsp;&nbsp; 우리의 노동이 보편이 될 때까지 &nbsp;&nbsp;★&nbsp;&nbsp; 한국여성노동자회 × 전국여성노동조합 &nbsp;&nbsp;★&nbsp;&nbsp;</span>
+</div>
+
+<!-- ══ INTRO WRAPPER ══ -->
+<div id="intro-wrapper">
+
+  <!-- SLIDE 1 -->
+  <div class="intro-slide active" id="slide-1">
+    <div class="slide1-window">
+      <div class="window-titlebar">
+        <div class="window-dots">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+        </div>
+        <div class="window-close">×</div>
+      </div>
+      <div class="slide1-body">
+        <div class="slide1-title">'여자라서 떼인 돈'<br>여성노동자회X전국여성노동조합이<br>알려드립니다</div>
+        <div class="slide1-subtitle">여자라면! 누구나! 일터에서! 매일!<br>강탈당하는 돈이 있다?</div>
+        <div class="slide1-desc">
+          1년에 얼마나 공짜로 일하고 계신가요?<br>
+          당신이 떼인 돈, 여기서 확인해보세요!
+        </div>
+        <button class="slide1-btn" onclick="goToSlide2()">
+          입장하기 <span class="arrow">▶</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="intro-slide" id="slide-2">
+    <div class="slide2-window">
+      <div class="window-titlebar">
+        <div class="window-dots">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+        </div>
+        <div class="window-close">×</div>
+      </div>
+      <div class="slide2-body">
+        <div class="slide2-title">성별임금격차 29%</div>
+        <div class="slide2-content">
+          <div class="chart-area">
+            <div class="red-banner">⚠️ 여성이 29만원 손해!</div>
+            <div class="chart-wrap">
+              <div class="bars">
+                <div class="bar-male">100만원</div>
+                <div class="bar-female">71만원</div>
+              </div>
+            </div>
+            <div class="bar-labels">
+              <div class="bar-label">남성</div>
+              <div class="bar-label">여성</div>
+            </div>
+          </div>
+          <div class="slide2-text">
+            <div class="slide2-text-main">
+              여성은 매일 3시부터<br>
+              월급 없이 일하고 있습니다.<br><br>
+              <strong>매일 3시간씩 떼인 돈 발생.<br>1년이면 얼마일까요?</strong><br><br>
+              당신이 단지 여자라는 이유로<br>
+              회사에 떼인 돈, 지금 계산해보세요
+            </div>
+            <button class="slide2-enter-btn" onclick="goToMain()">
+              ▶ 내 떼인 돈 계산하기
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /intro-wrapper -->
+
+<!-- ══ MAIN SITE ══ -->
+<div id="main-site">
+
+  <!-- CALCULATOR -->
+  <div class="calc-section-wrap" id="calculator">
+    <div class="calc-heading-wrap">
+      <h2 class="section-title" style="margin-top: 0;">떼인 임금 계산하기</h2>
+      <p class="section-desc">월급과 노동시간을 입력하면 9 to 6 노동 기준의 떼인 돈을 자동으로 계산합니다.</p>
+    </div>
+    <div class="calc-card">
+      <div class="divider-pixel"></div>
+      <div class="calc-grid">
+        <div class="input-panel">
+          <div class="panel-label">INPUT — 급여 정보</div>
+          <div class="field">
+            <label>A. 1개월 급여 (세후)</label>
+            <div class="field-row">
+              <input type="text" inputmode="numeric" id="salary" placeholder="예) 2,500,000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <div class="err" id="sal-err">⚠ 금액을 입력해주세요</div>
+          </div>
+          <div class="field">
+            <label>B. 1개월 노동시간</label>
+            <div class="field-row">
+              <input type="number" id="hours" value="209" min="1" inputmode="numeric">
+              <span class="unit">시간</span>
+            </div>
+            <div class="hint">기본값 209시간 (주 40시간 기준)</div>
+            <div class="err" id="hrs-err">⚠ 노동시간을 입력해주세요</div>
+          </div>
+          <div class="formula-box">
+            <div class="formula-title">FORMULA — 9 TO 6 기준</div>
+            <div class="formula-row">
+              <span class="formula-lbl">하루 떼인 돈</span>
+              <span class="formula-val">(A÷B) × 3시간</span>
+            </div>
+            <div class="formula-row">
+              <span class="formula-lbl">한 달 떼인 돈</span>
+              <span class="formula-val">하루 × 22일</span>
+            </div>
+            <div class="formula-row">
+              <span class="formula-lbl">1년 누적 떼인 돈</span>
+              <span class="formula-val">한달 × 12개월</span>
+            </div>
+          </div>
+          <button class="calc-btn" onclick="doCalc()">▶ 떼인 돈 계산하기</button>
+        </div>
+        <div class="result-panel">
+          <div id="result-empty" class="result-empty">
+            <p>급여 정보를 입력하고<br>계산 버튼을<br>누르세요</p>
+          </div>
+          <div class="rboxes" id="rboxes">
+            <div class="panel-label" style="margin-bottom:16px;">RESULT — 떼인 돈 계산서</div>
+            <div class="rbox-grid">
+              <div class="rbox"><div class="rbox-lbl">시간당 임금</div><div class="rbox-val" id="r-h">—</div><div class="rbox-sub">A ÷ B</div></div>
+              <div class="rbox"><div class="rbox-lbl">하루 떼인 돈</div><div class="rbox-val" id="r-d">—</div><div class="rbox-sub">시간당 × 3시간</div></div>
+              <div class="rbox"><div class="rbox-lbl">한 달 떼인 돈</div><div class="rbox-val" id="r-m">—</div><div class="rbox-sub">하루 × 22일</div></div>
+              <div class="rbox"><div class="rbox-lbl">5년 누적 떼인 돈</div><div class="rbox-val" id="r-5y">—</div><div class="rbox-sub">한달 × 60개월</div></div>
+              <div class="rbox big"><div class="rbox-lbl">1년 누적 떼인 돈</div><div class="rbox-val" id="r-y">—</div><div class="rbox-sub">한달 × 12개월</div></div>
+            </div>
+            <div class="submit-area" id="submit-area">
+              <div class="submit-note">이 결과를 익명으로 제출하면 다른 여성노동자들과 함께 집계됩니다.</div>
+              <button class="calc-btn" id="sub-btn" onclick="submitCalc()">제출하기</button>
+            </div>
+            <div class="success-banner" id="success-banner">✔ 제출 완료! 집계 현황에서 확인하세요.</div>
+            <div class="action-btns" id="action-btns" style="display:none;">
+              <button class="action-btn-dash" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">다른 사람들은 어떨까? 👀</button>
+              <button class="action-btn-board" onclick="document.getElementById('board').scrollIntoView({behavior:'smooth'})">분노의 한마디 남기기! 🔥</button>
+            </div>
+            <button class="ghost-btn" onclick="resetCalc()">← 다시 계산</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="padding-bottom:64px;"></div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard">
+    <div class="section">
+      <div class="dash-header-row">
+        <div>
+          <h2 class="section-title" style="color:#fff;margin-top:0;">우리의 빼앗긴 임금</h2>
+          <p class="section-desc" style="color:#9d8ac0;font-size:20px;">여러분이 제출한 '떼인 돈' 데이터를 실시간으로 집계합니다.</p>
+        </div>
+        <button class="refresh-btn" onclick="loadDash()">↺ 새로고침</button>
+      </div>
+      <div id="dash-content"><div class="dash-loading">LOADING...</div></div>
+    </div>
+  </div>
+
+  <!-- BOARD -->
+  <div id="board" style="background:#fff;">
+    <div class="section">
+      <div class="board-heading">
+        <h2 class="section-title" style="margin-top:0;">떼인 돈 내놔라!</h2>
+        <p class="section-desc">불평등한 현실에 하고 싶은 말을 남겨주세요. 여러분의 목소리가 모여 변화를 만듭니다.</p>
+      </div>
+      <div class="postit-form">
+        <div class="postit-form-title">✏ 사회에 요구하는 한마디를 써주세요</div>
+        <div class="nick-row">
+          <span class="nick-label">닉네임</span>
+          <input class="nick-input" type="text" id="nickname" placeholder="예) 30세 페미노동자" maxlength="20">
+        </div>
+        <textarea id="voice" placeholder="예) 같은 일을 하는데 왜 내 급여는 달라야 하나요? / 임금 차별 이제 그만! / 성평등 임금 공시제 도입하라!" maxlength="200"></textarea>
+        <div class="form-footer">
+          <span class="char-count" id="char-count">0 / 200자</span>
+          <button class="post-btn" id="post-btn" onclick="submitVoice()">게시판에 붙이기 📌</button>
+        </div>
+        <div class="post-err" id="post-err">⚠ 내용을 입력해주세요 (최소 5자)</div>
+        <div class="post-ok" id="post-ok">✔ 게시판에 붙였습니다!</div>
+      </div>
+      <div class="board-meta">
+        <span class="board-count" id="board-count"></span>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div id="admin-bar"></div>
+          <button class="board-tool-btn refresh" onclick="loadBoard()">↺ 새로고침</button>
+        </div>
+      </div>
+      <div class="postit-grid" id="postit-grid">
+        <div class="postit-loading">LOADING...</div>
+      </div>
+
+      <!-- 관리자 전체 데이터 뷰어 -->
+      <div id="admin-data-panel" style="display:none; margin-top:48px; background:var(--pur5); border:2px solid var(--pur4); border-radius:16px; padding:28px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+          <h3 style="font-family:var(--kr); font-size:18px; font-weight:900; color:var(--pur2);">📊 관리자 데이터 뷰어</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button onclick="showAdminTab('posts')" id="atab-posts" class="atab atab-active">포스트잇 전체</button>
+            <button onclick="showAdminTab('calc')" id="atab-calc" class="atab">집계 데이터</button>
+          </div>
+        </div>
+        <div id="admin-posts-view"></div>
+        <div id="admin-calc-view" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-orgs-row">
+      <!-- 한국여성노동자회 -->
+      <div class="footer-org-block">
+        <a class="footer-hotline" href="tel:16701611">📞 여성노동자회 평등의전화 1670-1611</a>
+        <div class="footer-org-name">한국여성노동자회</div>
+        <div class="footer-org-units">
+          <span class="fu-tag">서울여성노동자회</span>
+          <span class="fu-tag">인천여성노동자회</span>
+          <span class="fu-tag">수원여성노동자회</span>
+          <span class="fu-tag">안산여성노동자회</span>
+          <span class="fu-tag">부천여성노동자회</span>
+          <span class="fu-tag">전북여성노동자회</span>
+          <span class="fu-tag">광주여성노동자회</span>
+          <span class="fu-tag">마산창원여성노동자회</span>
+          <span class="fu-tag">부산여성회</span>
+          <span class="fu-tag">경주여성노동자회</span>
+          <span class="fu-tag">대구여성노동자회</span>
+        </div>
+        <div class="footer-org-contact">
+          Tel. 02-325-6822 &nbsp;|&nbsp; kwwa@daum.net
+        </div>
+        <div class="footer-sns-row">
+          <a href="https://kwwnet.org" target="_blank">공식 홈페이지</a>
+          <a href="https://www.youtube.com/@kwwnet" target="_blank">유튜브</a>
+          <a href="https://www.instagram.com/kwwa1987" target="_blank">인스타그램</a>
+          <a href="https://x.com/kwwnet" target="_blank">트위터</a>
+          <a href="https://www.facebook.com/kwwa1987" target="_blank">페이스북</a>
+        </div>
+      </div>
+
+      <!-- 전국여성노동조합 -->
+      <div class="footer-org-block">
+        <a class="footer-hotline" href="tel:16441884">📞 전국여성노동조합 여성노동상담 1644-1884</a>
+        <div class="footer-org-name">전국여성노동조합</div>
+        <div class="footer-org-contact">
+          전화 : 02-336-6377<br>
+          팩스 : 02-336-6246<br>
+          이메일 : kwtu@daum.net
+        </div>
+        <div class="footer-sns-row">
+          <a href="https://kwtu.or.kr" target="_blank">공식 홈페이지</a>
+          <a href="https://www.youtube.com/channel/UCZSIpSXWmSkVXUNLFVv94qQ" target="_blank">유튜브</a>
+          <a href="https://www.instagram.com/kwtu1999/" target="_blank">인스타그램</a>
+          <a href="https://x.com/kw_union" target="_blank">트위터</a>
+          <a href="https://www.facebook.com/kwtu99" target="_blank">페이스북</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copy">ⓒ 한국여성노동자회</div>
+  </footer>
+
+</div><!-- /main-site -->
+
+<!-- 관리자 로그인 모달 -->
+<div id="admin-login-modal" class="admin-login-modal" onclick="adminLoginBackdrop(event)">
+  <div class="admin-login-box" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+    <div class="admin-login-title" id="admin-login-title">관리자 로그인</div>
+    <div class="admin-login-desc">관리자 아이디를 입력하면 데이터 보기·수정·삭제 기능이 열립니다.</div>
+    <input id="admin-login-id" class="admin-login-input" type="text" placeholder="관리자 아이디" autocomplete="off">
+    <div id="admin-login-error" class="admin-login-error">아이디가 올바르지 않습니다.</div>
+    <div class="admin-login-actions">
+      <button type="button" class="admin-login-cancel" onclick="closeAdminLogin()">취소</button>
+      <button type="button" class="admin-login-submit" onclick="submitAdminLogin()">로그인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── HAMBURGER MENU ── */
+function toggleMenu(){
+  var h=document.getElementById('hamburger');
+  var d=document.getElementById('nav-drawer');
+  h.classList.toggle('open');
+  d.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('nav-drawer').classList.remove('open');
+}
+
+/* ── SLIDE NAVIGATION ── */
+function goToSlide2(){
+  document.getElementById('slide-1').classList.remove('active');
+  document.getElementById('slide-2').classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function goToMain(){
+  document.getElementById('intro-wrapper').style.display='none';
+  var ms=document.getElementById('main-site');
+  ms.classList.add('show');
+  loadDash();
+  loadBoard();
+  setTimeout(function(){
+    var calc=document.getElementById('calculator');
+    if(calc) calc.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 100);
+}
+function goToSection(sectionId){
+  var iw=document.getElementById('intro-wrapper');
+  var ms=document.getElementById('main-site');
+  if(iw.style.display!=='none'){
+    iw.style.display='none';
+    ms.classList.add('show');
+    loadDash();
+    loadBoard();
+  }
+  setTimeout(function(){
+    var el=document.getElementById(sectionId);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 120);
+}
+
+
+/* ── PUBLIC STORAGE HELPER ──
+   window.storage가 없는 일반 배포 환경(Vercel/GitHub Pages 등)에서도
+   로그인 없이 제출이 되도록 localStorage로 자동 대체합니다.
+   window.storage가 있는 환경에서는 기존 공용 저장소를 그대로 사용합니다. */
+var publicStore = {
+  async get(key){
+    if(window.storage && typeof window.storage.get === 'function'){
+      return await window.storage.get(key);
+    }
+    var value = localStorage.getItem(key);
+    return value === null ? null : { value: value };
+  },
+  async set(key, value, isPublic){
+    if(window.storage && typeof window.storage.set === 'function'){
+      return await window.storage.set(key, value, isPublic);
+    }
+    localStorage.setItem(key, value);
+    return { ok: true };
+  }
+};
+
+/* ── CALC ── */
+var calcResult=null, calcSubmitted=false;
+function fmt(n){ return Math.round(n).toLocaleString('ko-KR')+'원'; }
+function fmtS(n){
+  if(n>=100000000) return (n/100000000).toFixed(1)+'억';
+  if(n>=10000) return Math.round(n/10000)+'만';
+  return Math.round(n).toLocaleString('ko-KR');
+}
+
+/* 급여 입력 콤마 처리 */
+var salaryRaw=0;
+document.getElementById('salary').addEventListener('input',function(){
+  var v=this.value.replace(/[^0-9]/g,'');
+  salaryRaw=v?parseInt(v,10):0;
+  this.value=salaryRaw?salaryRaw.toLocaleString('ko-KR'):'';
+});
+document.getElementById('salary').addEventListener('keydown',function(e){
+  if(e.key==='Backspace'||e.key==='Delete'||e.key==='Tab'||e.key==='Enter'||e.key==='ArrowLeft'||e.key==='ArrowRight') return;
+  if(!/[0-9]/.test(e.key)) e.preventDefault();
+});
+
+function doCalc(){
+  var s=salaryRaw;
+  var h=parseFloat(document.getElementById('hours').value);
+  document.getElementById('sal-err').style.display='none';
+  document.getElementById('hrs-err').style.display='none';
+  var ok=true;
+  if(!s||s<=0){document.getElementById('sal-err').style.display='block';ok=false;}
+  if(!h||h<=0){document.getElementById('hrs-err').style.display='block';ok=false;}
+  if(!ok) return;
+  var hr=s/h,d=hr*3,m=d*22,y=m*12,y5=m*60;
+  calcResult={salary:s,hours:h,hourly:hr,daily:d,monthly:m,yearly:y,y5:y5};
+  document.getElementById('r-h').textContent=fmt(hr);
+  document.getElementById('r-d').textContent=fmt(d);
+  document.getElementById('r-m').textContent=fmt(m);
+  document.getElementById('r-y').textContent=fmt(y);
+  document.getElementById('r-5y').textContent=fmt(y5);
+  document.getElementById('result-empty').style.display='none';
+  document.getElementById('rboxes').classList.add('show');
+  if(!calcSubmitted) document.getElementById('submit-area').classList.add('show');
+  setTimeout(function(){document.getElementById('rboxes').scrollIntoView({behavior:'smooth',block:'center'});},60);
+}
+async function submitCalc(){
+  if(!calcResult) return;
+  var btn=document.getElementById('sub-btn');
+  btn.disabled=true; btn.textContent='제출 중...';
+  try{
+    var ex=null; try{ex=await publicStore.get('kww-subs');}catch(e){}
+    var list=[];
+    if(ex&&ex.value){try{list=JSON.parse(ex.value);}catch(e){}}
+    list.push({ts:Date.now(),salary:Math.round(calcResult.salary),hours:Math.round(calcResult.hours),yearly:Math.round(calcResult.yearly),monthly:Math.round(calcResult.monthly)});
+    await publicStore.set('kww-subs',JSON.stringify(list),true);
+    calcSubmitted=true;
+    document.getElementById('submit-area').classList.remove('show');
+    document.getElementById('success-banner').classList.add('show');
+    document.getElementById('action-btns').style.display='flex';
+    loadDash();
+    if(currentAdmin && document.getElementById('admin-data-panel') && document.getElementById('admin-data-panel').style.display !== 'none') renderAdminCalc();
+  }catch(e){
+    btn.disabled=false; btn.textContent='제출하기';
+    alert('오류가 발생했습니다. 다시 시도해주세요.');
+  }
+}
+function resetCalc(){
+  document.getElementById('salary').value='';
+  salaryRaw=0;
+  document.getElementById('hours').value='209';
+  document.getElementById('result-empty').style.display='';
+  document.getElementById('rboxes').classList.remove('show');
+  document.getElementById('submit-area').classList.remove('show');
+  document.getElementById('success-banner').classList.remove('show');
+  document.getElementById('action-btns').style.display='none';
+  calcResult=null; calcSubmitted=false;
+}
+
+/* ── DASHBOARD ── */
+async function loadDash(){
+  var el=document.getElementById('dash-content');
+  if(!el) return;
+  el.innerHTML='<div class="dash-loading">LOADING...</div>';
+  try{
+    var ex=null; try{ex=await publicStore.get('kww-subs');}catch(e){}
+    var list=[];
+    if(ex&&ex.value){try{list=JSON.parse(ex.value);}catch(e){}}
+    if(list.length===0){el.innerHTML='<div class="dash-empty">아직 제출된 데이터가 없습니다.<br>첫 번째로 계산하고 제출해주세요!</div>';return;}
+    renderDash(el,list);
+  }catch(e){el.innerHTML='<div class="dash-empty">불러오기 실패</div>';}
+}
+function renderDash(el,list){
+  var ys=list.map(function(x){return x.yearly;});
+  var avg=ys.reduce(function(a,b){return a+b;},0)/ys.length;
+  var mx=Math.max.apply(null,ys);
+  var br=[
+    {l:'~500만',min:0,max:5e6,c:0},{l:'500만~1천',min:5e6,max:1e7,c:0},
+    {l:'1천~2천',min:1e7,max:2e7,c:0},{l:'2천~3천',min:2e7,max:3e7,c:0},
+    {l:'3천만~',min:3e7,max:Infinity,c:0}
+  ];
+  ys.forEach(function(y){for(var i=0;i<br.length;i++){if(y>=br[i].min&&y<br[i].max){br[i].c++;break;}}});
+  var mc=Math.max.apply(null,br.map(function(b){return b.c;}));
+  var rec=list.slice().sort(function(a,b){return b.ts-a.ts;}).slice(0,8);
+  var h='<div class="dash-grid">';
+  h+='<div class="stat-card"><div class="stat-num">'+list.length+'</div><div class="stat-lbl">총 제출 수</div></div>';
+  h+='<div class="stat-card"><div class="stat-num">'+fmtS(avg)+'원</div><div class="stat-lbl">평균 연간 피해액</div></div>';
+  h+='<div class="stat-card"><div class="stat-num">'+fmtS(mx)+'원</div><div class="stat-lbl">최대 연간 피해액</div></div>';
+  h+='</div><div class="chart-section"><div class="chart-title">연간 피해액 분포</div>';
+  br.forEach(function(b){
+    var p=mc>0?Math.round((b.c/mc)*100):0;
+    h+='<div class="bar-row"><div class="bar-lbl">'+b.l+'</div><div class="bar-track"><div class="bar-fill" style="width:'+p+'%"></div></div><div class="bar-cnt">'+b.c+'</div></div>';
+  });
+  h+='</div><div class="recent-title">최근 제출 내역 (익명)</div><div class="entries">';
+  rec.forEach(function(e){
+    var d=new Date(e.ts);
+    var t=(d.getMonth()+1)+'/'+d.getDate()+' '+(d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();
+    h+='<div class="entry"><span class="entry-val">연 '+fmtS(e.yearly)+'원 피해</span><span class="entry-time">'+t+'</span></div>';
+  });
+  h+='</div>';
+  el.innerHTML=h;
+}
+
+/* ── BOARD ── */
+/* 관리자 아이디 목록 (소문자로 비교) */
+var ADMIN_IDS = ['kwwa_admin', 'kwtu_admin', 'manager2024'];
+var currentAdmin = null;
+
+document.getElementById('voice').addEventListener('input',function(){
+  document.getElementById('char-count').textContent=this.value.length+' / 200자';
+});
+
+/* 관리자 로그인 */
+function adminLogin(){
+  var modal=document.getElementById('admin-login-modal');
+  var input=document.getElementById('admin-login-id');
+  var err=document.getElementById('admin-login-error');
+  if(err) err.style.display='none';
+  if(input) input.value='';
+  if(modal) modal.classList.add('show');
+  setTimeout(function(){ if(input) input.focus(); }, 50);
+}
+function closeAdminLogin(){
+  var modal=document.getElementById('admin-login-modal');
+  if(modal) modal.classList.remove('show');
+}
+function adminLoginBackdrop(e){
+  if(e.target && e.target.id==='admin-login-modal') closeAdminLogin();
+}
+function submitAdminLogin(){
+  var input=document.getElementById('admin-login-id');
+  var err=document.getElementById('admin-login-error');
+  var id=input ? input.value : '';
+  if(ADMIN_IDS.indexOf(id.toLowerCase().trim()) !== -1){
+    currentAdmin = id.trim();
+    closeAdminLogin();
+    loadBoard();
+    setTimeout(openAdminPanel, 80);
+  } else {
+    if(err) err.style.display='block';
+    if(input) input.focus();
+  }
+}
+document.addEventListener('DOMContentLoaded', function(){
+  var input=document.getElementById('admin-login-id');
+  if(input){
+    input.addEventListener('keydown', function(e){
+      if(e.key==='Enter') submitAdminLogin();
+      if(e.key==='Escape') closeAdminLogin();
+    });
+  }
+});
+function adminLogout(){
+  currentAdmin = null;
+  document.getElementById('admin-data-panel').style.display='none';
+  loadBoard();
+}
+
+/* 관리자 탭 전환 */
+function showAdminTab(tab){
+  document.getElementById('admin-posts-view').style.display = tab==='posts'?'block':'none';
+  document.getElementById('admin-calc-view').style.display  = tab==='calc'?'block':'none';
+  document.getElementById('atab-posts').className = 'atab'+(tab==='posts'?' atab-active':'');
+  document.getElementById('atab-calc').className  = 'atab'+(tab==='calc'?' atab-active':'');
+  if(tab==='calc') renderAdminCalc();
+  if(tab==='posts') renderAdminPosts();
+}
+
+/* 관리자 포스트잇 전체 테이블 */
+async function renderAdminPosts(){
+  var el=document.getElementById('admin-posts-view');
+  el.innerHTML='<p style="color:#9d8ac0;font-size:13px;">불러오는 중...</p>';
+  try{
+    var ex=null; try{ex=await publicStore.get('kww-board');}catch(e){}
+    var list=[];
+    if(ex&&ex.value){try{list=JSON.parse(ex.value);}catch(e){}}
+    if(list.length===0){el.innerHTML='<p style="color:#9d8ac0;font-size:13px;">데이터 없음</p>';return;}
+    var h='<div style="overflow-x:auto;">';
+    h+='<table class="admin-table"><thead><tr><th>#</th><th>날짜</th><th>닉네임</th><th>내용</th><th>삭제</th></tr></thead><tbody>';
+    list.forEach(function(item,i){
+      var d=new Date(item.ts);
+      var t=(d.getFullYear())+'-'+(d.getMonth()+1)+'-'+d.getDate()+' '+(d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();
+      h+='<tr><td>'+(i+1)+'</td><td style="white-space:nowrap;">'+t+'</td><td>'+escHtml(item.nick||'익명')+'</td><td>'+escHtml(item.text)+'</td><td><button class="admin-del-row" onclick="deletePost(\''+item.id+'\')">삭제</button></td></tr>';
+    });
+    h+='</tbody></table></div>';
+    h+='<button class="admin-export-btn" onclick="exportCSV(\'board\')">📥 CSV 다운로드</button>';
+    el.innerHTML=h;
+  }catch(e){el.innerHTML='<p style="color:#e74c3c;">불러오기 실패</p>';}
+}
+
+/* 관리자 집계 데이터 전체 테이블 */
+async function renderAdminCalc(){
+  var el=document.getElementById('admin-calc-view');
+  el.innerHTML='<p style="color:#9d8ac0;font-size:13px;">불러오는 중...</p>';
+  try{
+    var ex=null; try{ex=await publicStore.get('kww-subs');}catch(e){}
+    var list=[];
+    if(ex&&ex.value){try{list=JSON.parse(ex.value);}catch(e){}}
+    if(list.length===0){el.innerHTML='<p style="color:#9d8ac0;font-size:13px;">데이터 없음</p>';return;}
+    var total=list.length;
+    var avgY=Math.round(list.reduce(function(a,b){return a+b.yearly;},0)/total);
+    var maxY=Math.max.apply(null,list.map(function(x){return x.yearly;}));
+    var h='<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">';
+    h+='<div style="background:rgba(157,59,242,.1);border-radius:8px;padding:12px 18px;"><div style="font-size:11px;color:#9d8ac0;margin-bottom:4px;">총 제출</div><div style="font-size:20px;font-weight:900;color:var(--pur3);">'+total+'건</div></div>';
+    h+='<div style="background:rgba(157,59,242,.1);border-radius:8px;padding:12px 18px;"><div style="font-size:11px;color:#9d8ac0;margin-bottom:4px;">평균 연간 피해</div><div style="font-size:20px;font-weight:900;color:var(--pur3);">'+fmtS(avgY)+'원</div></div>';
+    h+='<div style="background:rgba(157,59,242,.1);border-radius:8px;padding:12px 18px;"><div style="font-size:11px;color:#9d8ac0;margin-bottom:4px;">최대 연간 피해</div><div style="font-size:20px;font-weight:900;color:var(--pur3);">'+fmtS(maxY)+'원</div></div>';
+    h+='</div>';
+    h+='<div style="overflow-x:auto;">';
+    h+='<table class="admin-table"><thead><tr><th>#</th><th>날짜</th><th>월급(세후)</th><th>노동시간</th><th>월 떼인돈</th><th>연 떼인돈</th><th>삭제</th></tr></thead><tbody>';
+    list.forEach(function(item,i){
+      var d=new Date(item.ts);
+      var t=(d.getFullYear())+'-'+(d.getMonth()+1)+'-'+d.getDate()+' '+(d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();
+      h+='<tr><td>'+(i+1)+'</td><td style="white-space:nowrap;">'+t+'</td><td>'+Math.round(item.salary).toLocaleString('ko-KR')+'원</td><td>'+item.hours+'시간</td><td>'+Math.round(item.monthly).toLocaleString('ko-KR')+'원</td><td>'+Math.round(item.yearly).toLocaleString('ko-KR')+'원</td><td><button class="admin-del-row" onclick="deleteCalcRow('+i+')">삭제</button></td></tr>';
+    });
+    h+='</tbody></table></div>';
+    h+='<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">';
+    h+='<button class="admin-export-btn" onclick="exportCSV(\'calc\')">📥 CSV 다운로드</button>';
+    h+='<button style="font-family:var(--kr);font-size:13px;font-weight:700;background:rgba(231,76,60,.15);color:#c0392b;border:none;border-radius:6px;padding:8px 18px;cursor:pointer;" onclick="deleteAllCalc()">🗑 전체 데이터 삭제</button>';
+    h+='</div>';
+    el.innerHTML=h;
+  }catch(e){el.innerHTML='<p style="color:#e74c3c;">불러오기 실패</p>';}
+}
+
+/* 집계 데이터 개별 행 삭제 */
+async function deleteCalcRow(idx){
+  if(!currentAdmin) return;
+  if(!confirm((idx+1)+'번 데이터를 삭제할까요?')) return;
+  try{
+    var ex=null; try{ex=await publicStore.get('kww-subs');}catch(e){}
+    var list=[];
+    if(ex&&ex.value){try{list=JSON.parse(ex.value);}catch(e){}}
+    list.splice(idx,1);
+    await publicStore.set('kww-subs',JSON.stringify(list),true);
+    renderAdminCalc();
+    loadDash();
+  }catch(e){alert('삭제 실패');}
+}
+
+/* 집계 전체 삭제 */
+async function deleteAllCalc(){
+  if(!currentAdmin) return;
+  if(!confirm('⚠️ 집계 데이터를 전부 삭제할까요? 복구되지 않습니다.')) return;
+  try{
+    await publicStore.set('kww-subs',JSON.stringify([]),true);
+    alert('✅ 전체 삭제 완료');
+    renderAdminCalc();
+    loadDash();
+  }catch(e){alert('삭제 실패');}
+}
+
+/* CSV 내보내기 */
+async function exportCSV(type){
+  try{
+    var key=type==='board'?'kww-board':'kww-subs';
+    var ex=null; try{ex=await publicStore.get(key);}catch(e){}
+    var list=[];
+    if(ex&&ex.value){try{list=JSON.parse(ex.value);}catch(e){}}
+    var rows,header;
+    if(type==='board'){
+      header='번호,날짜,닉네임,내용';
+      rows=list.map(function(item,i){
+        var d=new Date(item.ts);
+        var t=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+' '+d.getHours()+':'+d.getMinutes();
+        return (i+1)+',"'+t+'","'+(item.nick||'익명').replace(/"/g,'""')+'","'+item.text.replace(/"/g,'""')+'"';
+      });
+    } else {
+      header='번호,날짜,월급(세후),노동시간,월떼인돈,연떼인돈';
+      rows=list.map(function(item,i){
+        var d=new Date(item.ts);
+        var t=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+' '+d.getHours()+':'+d.getMinutes();
+        return (i+1)+',"'+t+'",'+Math.round(item.salary)+','+item.hours+','+Math.round(item.monthly)+','+Math.round(item.yearly);
+      });
+    }
+    var csv='\uFEFF'+header+'\n'+rows.join('\n');
+    var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url; a.download=(type==='board'?'포스트잇_데이터':'집계_데이터')+'_'+new Date().toLocaleDateString('ko-KR').replace(/\./g,'').replace(/ /g,'')+'.csv';
+    a.click(); URL.revokeObjectURL(url);
+  }catch(e){alert('다운로드 실패: '+e.message);}
+}
+
+async function submitVoice(){
+  var txt=document.getElementById('voice').value.trim();
+  var nick=document.getElementById('nickname').value.trim()||'익명';
+  document.getElementById('post-err').style.display='none';
+  document.getElementById('post-ok').style.display='none';
+  if(txt.length<5){document.getElementById('post-err').style.display='block';return;}
+  var btn=document.getElementById('post-btn');
+  btn.disabled=true; btn.textContent='게시 중...';
+  try{
+    var ex=null; try{ex=await publicStore.get('kww-board');}catch(e){}
+    var list=[];
+    if(ex&&ex.value){try{list=JSON.parse(ex.value);}catch(e){}}
+    var id='post_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+    list.unshift({id:id,ts:Date.now(),text:txt,nick:nick});
+    if(list.length>200) list=list.slice(0,200);
+    await publicStore.set('kww-board',JSON.stringify(list),true);
+    document.getElementById('voice').value='';
+    document.getElementById('nickname').value='';
+    document.getElementById('char-count').textContent='0 / 200자';
+    document.getElementById('post-ok').style.display='block';
+    loadBoard();
+    if(currentAdmin && document.getElementById('admin-data-panel') && document.getElementById('admin-data-panel').style.display !== 'none') renderAdminPosts();
+  }catch(e){
+    document.getElementById('post-err').style.display='block';
+    document.getElementById('post-err').textContent='⚠ 오류가 발생했습니다. 다시 시도해주세요.';
+  }finally{
+    btn.disabled=false; btn.textContent='게시판에 붙이기 📌';
+  }
+}
+
+async function deletePost(postId){
+  if(!currentAdmin) return;
+  if(!confirm('이 포스트잇을 삭제할까요?')) return;
+  try{
+    var ex=null; try{ex=await publicStore.get('kww-board');}catch(e){}
+    var list=[];
+    if(ex&&ex.value){try{list=JSON.parse(ex.value);}catch(e){}}
+    list=list.filter(function(item){ return item.id!==postId; });
+    await publicStore.set('kww-board',JSON.stringify(list),true);
+    loadBoard();
+    renderAdminPosts();
+  }catch(e){ alert('삭제 실패'); }
+}
+
+async function editPost(postId){
+  if(!currentAdmin) return;
+  try{
+    var ex=null; try{ex=await publicStore.get('kww-board');}catch(e){}
+    var list=[];
+    if(ex&&ex.value){try{list=JSON.parse(ex.value);}catch(e){}}
+    var item=list.find(function(i){ return i.id===postId; });
+    if(!item) return;
+    var newText=prompt('내용을 수정하세요:', item.text);
+    if(newText===null) return;
+    if(newText.trim().length<1){ alert('내용을 입력해주세요.'); return; }
+    item.text=newText.trim();
+    await publicStore.set('kww-board',JSON.stringify(list),true);
+    loadBoard();
+  }catch(e){ alert('수정 실패'); }
+}
+
+async function loadBoard(){
+  var grid=document.getElementById('postit-grid');
+  if(!grid) return;
+  grid.innerHTML='<div class="postit-loading">LOADING...</div>';
+
+  var adminBar=document.getElementById('admin-bar');
+  if(adminBar){
+    if(currentAdmin){
+      adminBar.innerHTML='<span style="color:var(--pur);font-size:12px;font-family:var(--kr);font-weight:700;">🔑 '+escHtml(currentAdmin)+'</span>'
+        +' <button onclick="openAdminPanel()" style="font-size:11px;font-family:var(--kr);background:var(--pur);color:#fff;border:none;border-radius:4px;padding:4px 12px;cursor:pointer;margin-left:6px;">📊 데이터 보기</button>'
+        +' <button onclick="adminLogout()" style="font-size:11px;font-family:var(--kr);background:none;border:1px solid var(--pur);color:var(--pur);border-radius:4px;padding:3px 10px;cursor:pointer;margin-left:4px;">로그아웃</button>';
+    } else {
+      adminBar.innerHTML='<button onclick="adminLogin()" class="board-tool-btn login">관리자 로그인</button>';
+    }
+  }
+
+  try{
+    var ex=null; try{ex=await publicStore.get('kww-board');}catch(e){}
+    var list=[];
+    if(ex&&ex.value){try{list=JSON.parse(ex.value);}catch(e){}}
+    document.getElementById('board-count').textContent=list.length>0?list.length+'개의 목소리':'';
+    if(list.length===0){grid.innerHTML='<div class="postit-empty">아직 게시된 글이 없어요.<br>첫 번째 목소리를 남겨주세요!</div>';return;}
+    grid.innerHTML='';
+    list.forEach(function(item){
+      var d=new Date(item.ts);
+      var t=(d.getMonth()+1)+'/'+d.getDate();
+      var el=document.createElement('div');
+      el.className='postit';
+      var nickHtml=item.nick?'<span class="postit-nick">'+escHtml(item.nick)+'</span>':'';
+      var adminBtns='';
+      if(currentAdmin){
+        var pid=item.id||'';
+        adminBtns='<div class="postit-admin-btns">'
+          +'<button onclick="editPost(\''+pid+'\')" class="postit-edit-btn">✏</button>'
+          +'<button onclick="deletePost(\''+pid+'\')" class="postit-del-btn">🗑</button>'
+          +'</div>';
+      }
+      el.innerHTML=adminBtns+nickHtml+'<span class="postit-text">'+escHtml(item.text)+'</span><span class="postit-time">'+t+'</span>';
+      grid.appendChild(el);
+    });
+  }catch(e){grid.innerHTML='<div class="postit-empty">불러오기 실패</div>';}
+}
+
+function openAdminPanel(){
+  var panel=document.getElementById('admin-data-panel');
+  panel.style.display='block';
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+  showAdminTab('posts');
+}
+
+function escHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+</script>
+</body>
+</html>
